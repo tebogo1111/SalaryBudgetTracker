@@ -1,0 +1,52 @@
+@page "/dashboard"
+@inject SalaryBudgetTracker.Blazor.Services.DashboardApiService DashboardApiService
+
+<h3>Dashboard</h3>
+
+@if (isLoading)
+{
+    <p>Loading...</p>
+}
+else if (errorMessage != null)
+{
+    <div class="alert alert-warning">@errorMessage</div>
+}
+else if (summary != null)
+{
+    <div>
+        <p>Gross Salary: @summary.GrossSalary</p>
+        <p>Total Deductions: @summary.TotalDeductions</p>
+        <p>Net Salary: @summary.NetSalary</p>
+        <p>Total Expenses: @summary.TotalExpenses</p>
+        <p>Total Debit Orders: @summary.TotalDebitOrders</p>
+        <p>Remaining Balance: @summary.RemainingBalance</p>
+        <p>Savings Target: @summary.SavingsTarget</p>
+        <p>Actual Saved: @summary.ActualSaved</p>
+    </div>
+}
+
+@code {
+    private SalaryBudgetTracker.Blazor.Models.DashboardSummaryResponse? summary;
+    private bool isLoading = true;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            summary = await DashboardApiService.GetSummaryAsync(DateTime.Now.Year, DateTime.Now.Month);
+            if (summary == null)
+            {
+                errorMessage = "No dashboard data found for this period.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Could not load dashboard: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

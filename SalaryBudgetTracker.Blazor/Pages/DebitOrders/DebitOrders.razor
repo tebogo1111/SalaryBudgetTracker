@@ -1,0 +1,27 @@
+@page "/debitorders"
+@inject SalaryBudgetTracker.Blazor.Services.DebitOrderApiService DebitOrderApiService
+
+<h3>Debit Orders</h3>
+
+<EditForm Model="@debitOrderModel" OnValidSubmit="HandleSubmit">
+    <InputText @bind-Value="debitOrderModel.Name" placeholder="Name" />
+    <InputNumber @bind-Value="debitOrderModel.Amount" placeholder="Amount" />
+    <InputNumber @bind-Value="debitOrderModel.DayOfMonth" placeholder="Day of Month" />
+    <button type="submit">Add Debit Order</button>
+</EditForm>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div>@message</div>
+}
+
+@code {
+    private SalaryBudgetTracker.Blazor.Models.DebitOrderRequest debitOrderModel = new();
+    private string message = "";
+
+    private async Task HandleSubmit()
+    {
+        await DebitOrderApiService.CreateAsync(debitOrderModel);
+        message = "Debit order added!";
+    }
+}

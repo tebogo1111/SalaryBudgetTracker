@@ -1,0 +1,35 @@
+﻿<nav class="nav-menu">
+    <div class="nav-header">Menu</div>
+    <NavLink class="nav-link" href="login" Match="NavLinkMatch.All">
+        <span class="oi oi-account-login"></span> Login
+    </NavLink>
+    <NavLink class="nav-link" href="register">
+        <span class="oi oi-person"></span> Register
+    </NavLink>
+    <NavLink class="nav-link" href="dashboard">
+        <span class="oi oi-dashboard"></span> Dashboard
+    </NavLink>
+    <NavLink class="nav-link" href="salary">
+        <span class="oi oi-dollar"></span> Salary
+    </NavLink>
+    <NavLink class="nav-link" href="expenses">
+        <span class="oi oi-credit-card"></span> Expenses
+    </NavLink>
+    <NavLink class="nav-link" href="debitorders">
+        <span class="oi oi-loop"></span> Debit Orders
+    </NavLink>
+    <NavLink class="nav-link" href="savings">
+        <span class="oi oi-piggy-bank"></span> Savings
+    </NavLink>
+</nav>
+
+@code {
+    private bool collapseNavMenu = true;
+
+    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+}

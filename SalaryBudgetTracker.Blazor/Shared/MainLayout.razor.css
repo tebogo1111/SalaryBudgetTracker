@@ -1,0 +1,214 @@
+.page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+
+main.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    background: #f5f6fa;
+}
+
+
+.main-section {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 16px 32px 16px;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 80vh;
+}
+
+.main-section .card,
+.main-section form,
+.main-section .dashboard-cards {
+    margin-bottom: 32px;
+}
+
+.card, .form-card {
+    width: 100%;
+    max-width: 480px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    padding: 32px 32px 24px 32px;
+    margin-bottom: 32px;
+    border: 1px solid #e0e3e8;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.main-section input[type="text"],
+.main-section input[type="password"],
+.main-section input[type="email"],
+.main-section input[type="number"] {
+    width: 100%;
+    height: 46px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    padding: 0 14px;
+    font-size: 1.08rem;
+    margin-bottom: 0.5rem;
+    background: #f9f9fb;
+    transition: border 0.2s;
+}
+
+.main-section input:focus {
+    border: 1.5px solid #3a0647;
+    outline: none;
+    background: #fff;
+}
+
+.main-section button {
+    width: 100%;
+    height: 48px;
+    border-radius: 8px;
+    background: #3a0647;
+    color: #fff;
+    font-size: 1.13rem;
+    font-weight: 600;
+    border: none;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 2px 8px rgba(60,72,100,0.07);
+    transition: background 0.2s;
+}
+
+.main-section button:hover {
+    background: #5c1a7a;
+}
+
+/* Card and form alignment */
+.main-section form,
+.main-section .card,
+.main-section .dashboard-cards {
+    margin-bottom: 32px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(60,72,100,0.07);
+    padding: 28px 32px 24px 32px;
+    margin-bottom: 24px;
+    border: 1px solid #e0e3e8;
+}
+
+.dashboard-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.dashboard-card {
+    flex: 1 1 220px;
+    min-width: 180px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(60,72,100,0.06);
+    padding: 22px 20px 18px 20px;
+    border: 1px solid #e0e3e8;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.dashboard-card-title {
+    font-size: 1.05rem;
+    color: #6c6f7a;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.dashboard-card-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #23272f;
+}
+
+@media (max-width: 900px) {
+    .main-section {
+        max-width: 100vw;
+        padding: 18px 8px 24px 8px;
+    }
+    .dashboard-cards {
+        gap: 12px;
+    }
+    .dashboard-card {
+        padding: 14px 10px 12px 10px;
+    }
+}
+
+.sidebar {
+    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+}
+
+.top-row {
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #d6d5d5;
+    justify-content: flex-end;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+}
+
+    .top-row ::deep a, .top-row .btn-link {
+        white-space: nowrap;
+        margin-left: 1.5rem;
+    }
+
+    .top-row a:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+@media (max-width: 640.98px) {
+    .top-row:not(.auth) {
+        display: none;
+    }
+
+    .top-row.auth {
+        justify-content: space-between;
+    }
+
+    .top-row a, .top-row .btn-link {
+        margin-left: 0;
+    }
+}
+
+@media (min-width: 641px) {
+    .page {
+        flex-direction: row;
+    }
+
+    .sidebar {
+        width: 250px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+
+    .top-row {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+
+    .top-row, article {
+        padding-left: 2rem !important;
+        padding-right: 1.5rem !important;
+    }
+}

@@ -1,0 +1,27 @@
+@page "/salary"
+@inject SalaryBudgetTracker.Blazor.Services.SalaryApiService SalaryApiService
+
+<h3>Salary Entry</h3>
+
+<EditForm Model="@salaryModel" OnValidSubmit="HandleSubmit">
+    <InputNumber @bind-Value="salaryModel.Year" placeholder="Year" />
+    <InputNumber @bind-Value="salaryModel.Month" placeholder="Month" />
+    <InputNumber @bind-Value="salaryModel.GrossSalary" placeholder="Gross Salary" />
+    <button type="submit">Save</button>
+</EditForm>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div>@message</div>
+}
+
+@code {
+    private SalaryBudgetTracker.Blazor.Models.SalaryEntryRequest salaryModel = new();
+    private string message = "";
+
+    private async Task HandleSubmit()
+    {
+        await SalaryApiService.CreateAsync(salaryModel);
+        message = "Salary entry saved!";
+    }
+}

@@ -1,0 +1,28 @@
+@page "/expenses"
+@inject SalaryBudgetTracker.Blazor.Services.ExpenseApiService ExpenseApiService
+
+<h3>Expenses</h3>
+
+<EditForm Model="@expenseModel" OnValidSubmit="HandleSubmit">
+    <InputNumber @bind-Value="expenseModel.Year" placeholder="Year" />
+    <InputNumber @bind-Value="expenseModel.Month" placeholder="Month" />
+    <InputText @bind-Value="expenseModel.Name" placeholder="Name" />
+    <InputNumber @bind-Value="expenseModel.Amount" placeholder="Amount" />
+    <button type="submit">Add Expense</button>
+</EditForm>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div>@message</div>
+}
+
+@code {
+    private SalaryBudgetTracker.Blazor.Models.ExpenseRequest expenseModel = new();
+    private string message = "";
+
+    private async Task HandleSubmit()
+    {
+        await ExpenseApiService.CreateAsync(expenseModel);
+        message = "Expense added!";
+    }
+}

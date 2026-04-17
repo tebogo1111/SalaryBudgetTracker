@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="SalaryBudgetTracker.Api/SalaryBudgetTracker.Api.csproj" Id="ca257da3-c10d-4b16-bf19-abac34621861" />
+  <Project Path="SalaryBudgetTracker.Application/SalaryBudgetTracker.Application.csproj" />
+  <Project Path="SalaryBudgetTracker.Blazor/SalaryBudgetTracker.Blazor.csproj" />
+  <Project Path="SalaryBudgetTracker.Domain/SalaryBudgetTracker.Domain.csproj" />
+  <Project Path="SalaryBudgetTracker.Infrastructure/SalaryBudgetTracker.Infrastructure.csproj" />
+  <Project Path="SalaryBudgetTracker.Shared/SalaryBudgetTracker.Shared.csproj" />
+</Solution>

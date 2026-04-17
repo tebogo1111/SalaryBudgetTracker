@@ -1,0 +1,27 @@
+@page "/savings"
+@inject SalaryBudgetTracker.Blazor.Services.SavingsGoalApiService SavingsGoalApiService
+
+<h3>Savings Goal</h3>
+
+<EditForm Model="@goalModel" OnValidSubmit="HandleSubmit">
+    <InputNumber @bind-Value="goalModel.Year" placeholder="Year" />
+    <InputNumber @bind-Value="goalModel.Month" placeholder="Month" />
+    <InputNumber @bind-Value="goalModel.TargetAmount" placeholder="Target Amount" />
+    <button type="submit">Set Goal</button>
+</EditForm>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div>@message</div>
+}
+
+@code {
+    private SalaryBudgetTracker.Blazor.Models.SavingsGoalRequest goalModel = new();
+    private string message = "";
+
+    private async Task HandleSubmit()
+    {
+        await SavingsGoalApiService.CreateAsync(goalModel);
+        message = "Savings goal set!";
+    }
+}
